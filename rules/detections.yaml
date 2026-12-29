@@ -1,0 +1,67 @@
+rules:
+  - id: ssh_bruteforce
+    title: SSH failed-password burst
+    severity: high
+    technique: T1110
+    type: threshold
+    event_type: ssh_failed
+    group_by: src_ip
+    threshold: 5
+    window_seconds: 120
+    rationale: >
+      Five failed SSH passwords from one source in two minutes is treated as a
+      brute-force attempt. A user who mistypes a password a few times should
+      stay below the threshold.
+    false_positives:
+      - A shared NAT address can combine failures from several legitimate users.
+      - Automation with a stale password can also cross the threshold.
+
+  - id: ssh_success_after_failures
+    title: SSH success after repeated failures
+    severity: high
+    technique: T1110
+    type: sequence
+    first_event_type: ssh_failed
+    second_event_type: ssh_accepted
+    threshold: 3
+    window_seconds: 180
+    rationale: >
+      A successful login after several failures from the same source can mean
+      the password was guessed. It can also be a user who finally typed the
+      password correctly.
+    false_positives:
+      - A legitimate user who fails three times and then succeeds.
+
+  - id: http_unauthorized_burst
+    title: HTTP 401 burst
+    severity: medium
+    technique: T1110
+    type: threshold
+    event_type: http_unauthorized
+    group_by: src_ip
+    threshold: 4
+    window_seconds: 60
+    rationale: Repeated unauthorized responses from one client can indicate password guessing.
+    false_positives:
+      - A browser with an expired session can generate several 401 responses.
+
+  - id: http_path_traversal
+    title: HTTP path traversal probe
+    severity: high
+    technique: T1083
+    type: match
+    event_type: http_path_traversal
+    rationale: Request paths containing parent-directory sequences are treated as traversal probes.
+    false_positives:
+      - Poorly written clients can emit ".." in a path without hostile intent.
+
+  - id: http_scanner_ua
+    title: HTTP scanner user agent
+    severity: low
+    technique: T1595
+    type: match
+    event_type: http_request
+    user_agent_contains: lab-scanner
+    rationale: The synthetic scanner user agent is a lab stand-in for reconnaissance tooling.
+    false_positives:
+      - Any client that copies the lab scanner string will match.

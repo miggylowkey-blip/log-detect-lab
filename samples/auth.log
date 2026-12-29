@@ -1,0 +1,9 @@
+2026-12-29T10:00:01Z lab-node sshd[1001]: Failed password for invalid user admin from 203.0.113.10 port 53122 ssh2
+2026-12-29T10:00:08Z lab-node sshd[1001]: Failed password for invalid user admin from 203.0.113.10 port 53124 ssh2
+2026-12-29T10:00:15Z lab-node sshd[1001]: Failed password for invalid user admin from 203.0.113.10 port 53126 ssh2
+2026-12-29T10:00:22Z lab-node sshd[1001]: Failed password for invalid user admin from 203.0.113.10 port 53128 ssh2
+2026-12-29T10:00:29Z lab-node sshd[1001]: Failed password for invalid user admin from 203.0.113.10 port 53130 ssh2
+2026-12-29T10:00:40Z lab-node sshd[1002]: Accepted password for miggy from 203.0.113.10 port 53140 ssh2
+2026-12-29T10:01:00Z lab-node sshd[1003]: Failed password for miggy from 198.51.100.20 port 44001 ssh2
+2026-12-29T10:01:20Z lab-node sshd[1003]: Accepted password for miggy from 198.51.100.20 port 44002 ssh2
+2026-12-29T10:02:00Z lab-node sshd[1004]: Accepted password for ops from 192.0.2.10 port 22001 ssh2
